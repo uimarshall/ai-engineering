@@ -18,9 +18,9 @@ As training updates the weights, the distribution and scale of intermediate acti
 
 For each feature or channel, batch norm computes:
 
-1. The mini-batch mean, \(\mu_B\), and variance, \(\sigma_B^2\).
-2. The normalised value, \(\hat{x} = (x - \mu_B) / \sqrt{\sigma_B^2 + \epsilon}\), where \(\epsilon\) prevents division by zero.
-3. The output, \(y = \gamma\hat{x} + \beta\), using learned scale \(\gamma\) and offset \(\beta\).
+1. **Mini-batch statistics:** mean $\mu_B$ and variance $\sigma_B^2$
+2. **Normalisation:** $\hat{x} = \frac{x - \mu_B}{\sqrt{\sigma_B^2 + \epsilon}}$, where $\epsilon$ prevents division by zero
+3. **Scale and shift:** $y = \gamma\hat{x} + \beta$, where $\gamma$ (scale) and $\beta$ (offset) are learnable parameters
 
 The learned scale and offset let the network choose a useful output distribution; batch norm does not force its final outputs to remain between 0 and 1. In a typical CNN, statistics are computed per channel across the batch and spatial positions. For a dense layer, they are typically computed per feature across the batch.
 
